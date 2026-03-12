@@ -1,0 +1,25 @@
+# Use Node base image
+FROM node:14-alpine
+
+# Set working directory
+WORKDIR /app
+
+# COPY dependency files
+COPY package*.json .
+
+# Install Build tools for node-gyp
+RUN apk add --no-cache python3 make g++
+
+# Install dependencies
+RUN npm install --legacy-peer-deps
+
+# Copy project files
+COPY . .
+
+# Expose React port
+EXPOSE 3000
+
+# Start React dev server
+CMD ["npm", "start"]
+
+
